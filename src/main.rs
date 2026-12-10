@@ -10,6 +10,7 @@ use db::config_db;
 async fn main() {
     let state = config_db().await;
     let app = Router::new()
+        .merge(rotas::acesso::rotas())
         .with_state(state);
     let listener = TcpListener::bind("localhost:3000").await.expect("Erro");
     axum::serve(listener,app).await.expect("erro");

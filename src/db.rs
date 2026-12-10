@@ -9,9 +9,9 @@ pub async fn config_db() -> AppState{
     let db_opts = OptsBuilder::default()
         .ip_or_hostname("localhost")
         .tcp_port(3306)
-        .db_name(Some("Teste"))
+        .db_name(Some("grainsandpages"))
         .user(Some("user"))
-        .pass(Some("senha"));
+        .pass(Some("backend1234"));
 
     AppState {
         db: Pool::new(db_opts)

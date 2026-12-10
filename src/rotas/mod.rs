@@ -1,1 +1,1 @@
-mod acesso;
+pub mod acesso;

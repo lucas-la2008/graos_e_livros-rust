@@ -3,6 +3,7 @@ use axum::{
         get, post
     }
 };
+use mysql_async::prelude::Queryable;
 
 use crate::db::AppState;
 
@@ -16,13 +17,14 @@ struct User{
 struct Resposta{
     message: String
 }
-async fn login(State(state): State<AppState> ,Json(user): Json<User>) -> (StatusCode,Json<Resposta>){
+async fn login(State(state): State<AppState>, Json(body): Json<User>) -> (StatusCode,Json<Resposta>){
+    let resposta = state.db.get_conn().await.unwrap().query_iter("Select * from usuarios;").await.unwrap();
     (StatusCode::ACCEPTED,Json(Resposta {
-        message: String::from("ola")
+        message: format!("Nome: {}; Senha: {}", body.nome,body.senha)
     }))
 }
 
 pub fn rotas() -> Router<AppState>{
     Router::new()
-        .route("/login", get(login))
+        .route("/login", post(login))
 }
